@@ -1,4 +1,5 @@
 uploads/
 __pycache__/
 *.pyc
-.envgit add .
+.env 
+
