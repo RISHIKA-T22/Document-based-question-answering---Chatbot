@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>PDF AI Chatbot</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial;
+            background: #0f172a;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .chat-container {
+            width: 420px;
+            height: 600px;
+            background: #1e293b;
+            border-radius: 15px;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            box-shadow: 0 0 20px rgba(0,0,0,0.5);
+        }
+
+        .header {
+            background: #020617;
+            padding: 15px;
+            color: white;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        .upload {
+            padding: 10px;
+            background: #0f172a;
+            text-align: center;
+        }
+
+        .chat-box {
+            flex: 1;
+            overflow-y: auto;
+            padding: 10px;
+        }
+
+        .msg {
+            margin: 10px;
+            display: flex;
+        }
+
+        .user {
+            justify-content: flex-end;
+        }
+
+        .bot {
+            justify-content: flex-start;
+        }
+
+        .bubble {
+            padding: 10px;
+            border-radius: 10px;
+            max-width: 70%;
+        }
+
+        .user .bubble {
+            background: #3b82f6;
+            color: white;
+        }
+
+        .bot .bubble {
+            background: #22c55e;
+            color: black;
+        }
+
+        .input-area {
+            display: flex;
+            padding: 10px;
+            background: #020617;
+        }
+
+        input {
+            flex: 1;
+            padding: 10px;
+            border-radius: 8px;
+            border: none;
+        }
+
+        button {
+            margin-left: 5px;
+            padding: 10px;
+            border: none;
+            border-radius: 8px;
+            background: #3b82f6;
+            color: white;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #2563eb;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="chat-container">
+
+    <div class="header">🤖 PDF Chatbot</div>
+
+    <div class="upload">
+        <form method="POST" enctype="multipart/form-data">
+            <input type="file" name="pdf_file">
+            <button type="submit">Upload</button>
+        </form>
+    </div>
+
+    <div class="chat-box" id="chatBox">
+        {% for role, message in chat_history %}
+            <div class="msg {{ role }}">
+                <div class="bubble">{{ message }}</div>
+            </div>
+        {% endfor %}
+    </div>
+
+    <form method="POST" class="input-area">
+        <input type="text" name="question" placeholder="Ask something..." required>
+        <button type="submit">Send</button>
+    </form>
+
+</div>
+
+<script>
+    var chatBox = document.getElementById("chatBox");
+    chatBox.scrollTop = chatBox.scrollHeight;
+</script>
+
+</body>
+</html>

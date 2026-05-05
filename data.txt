@@ -1,0 +1,5 @@
+Artificial Intelligence is the simulation of human intelligence.
+Machine Learning is a subset of AI.
+Python is widely used for AI development.
+Chatbots are used for automated communication.
+Natural Language Processing helps machines understand human language.
